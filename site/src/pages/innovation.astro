@@ -1,11 +1,28 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageIntro from '../components/PageIntro.astro';
+import WorkOverview from '../components/WorkOverview.astro';
+import { featuredWork } from '../data/featured';
+
+const instruments = featuredWork.filter(
+  item => item.type === 'instrument'
+);
 ---
 
 <BaseLayout title="Innovation & Tools | ATLAS Lab">
   <PageIntro
     heading="Innovation & Tools"
-    description="Research instruments, digital technologies and intelligent systems designed to translate scientific knowledge into real-world applications."
+    description="Research instruments, digital technologies and intelligent systems that translate scientific knowledge into real-world applications."
   />
+
+  <div class="container">
+    {instruments.map(item => (
+      <WorkOverview
+        id={item.id}
+        category={item.category}
+        title={item.title}
+        detail={item.detail}
+      />
+    ))}
+  </div>
 </BaseLayout>

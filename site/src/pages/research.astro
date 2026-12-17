@@ -1,6 +1,19 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageIntro from '../components/PageIntro.astro';
+import { researchPillars } from '../data/research';
+
+const labels: Record<string, string> = {
+  cognition: 'Cognition & Motivation',
+  learning: 'Learning & Metacognition',
+  'human-ai': 'Human–AI Interaction',
+};
+
+const questions: Record<string, string> = {
+  cognition: 'Why do people differ in their willingness to act, invest effort and adapt their decisions?',
+  learning: 'How can people become more effective, independent and adaptive learners?',
+  'human-ai': 'How can intelligent technologies enhance human capabilities while preserving human agency?',
+};
 ---
 
 <BaseLayout title="Research | ATLAS Lab">
@@ -8,4 +21,120 @@ import PageIntro from '../components/PageIntro.astro';
     heading="Research"
     description="Understanding how humans learn, decide and adapt across education, healthcare and increasingly intelligent environments."
   />
+
+  <div class="container">
+    <nav class="research-navigation" aria-label="Research areas">
+      {researchPillars.map(pillar => (
+        <a href={`#${pillar.id}`}>{labels[pillar.id]}</a>
+      ))}
+    </nav>
+
+    <div class="research-pillars">
+      {researchPillars.map(pillar => (
+        <section id={pillar.id} class="pillar">
+          <div class="pillar-heading">
+            <h2>{pillar.title}</h2>
+          </div>
+
+          <div class="pillar-content">
+            <p class="research-question">
+              {questions[pillar.id]}
+            </p>
+
+            <p class="description">
+              {pillar.description}
+            </p>
+
+            <ul class="research-topics">
+              {pillar.topics.map(topic => (
+                <li>{topic}</li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ))}
+    </div>
+  </div>
 </BaseLayout>
+
+<style>
+  .research-navigation {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 32px;
+    padding-block: 22px;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .research-navigation a {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--color-accent);
+    text-decoration: none;
+  }
+
+  .research-navigation a:hover {
+    text-decoration: underline;
+  }
+
+  .research-pillars {
+    padding-bottom: 50px;
+  }
+
+  .pillar {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    align-items: start;
+    gap: 64px;
+    padding-block: 60px;
+    border-bottom: 1px solid var(--color-border);
+    scroll-margin-top: 32px;
+  }
+
+  .pillar-heading {
+    border-left: 3px solid var(--color-accent);
+    padding-left: 24px;
+  }
+
+  .pillar h2 {
+    font-size: clamp(28px, 2.7vw, 36px);
+    letter-spacing: -0.02em;
+  }
+
+  .research-question {
+    font-family: var(--font-heading);
+    font-size: clamp(22px, 2vw, 26px);
+    color: var(--color-accent);
+    line-height: 1.35;
+  }
+
+  .description {
+    margin-top: 20px;
+    color: var(--color-text-muted);
+    font-size: 18px;
+  }
+
+  .research-topics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 24px;
+    margin-top: 24px;
+    margin-bottom: 0;
+    padding-left: 20px;
+    font-size: 17px;
+  }
+
+  @media (max-width: 850px) {
+    .pillar {
+      grid-template-columns: 1fr;
+      gap: 24px;
+      padding-block: 40px;
+    }
+  }
+
+  @media (max-width: 550px) {
+    .research-topics {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

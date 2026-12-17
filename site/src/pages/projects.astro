@@ -1,11 +1,26 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageIntro from '../components/PageIntro.astro';
+import WorkOverview from '../components/WorkOverview.astro';
+import { featuredWork } from '../data/featured';
+
+const projects = featuredWork.filter(item => item.type === 'project');
 ---
 
 <BaseLayout title="Projects | ATLAS Lab">
   <PageIntro
     heading="Projects"
-    description="Explore our research programmes and collaborative investigations into human cognition, learning and intelligent systems."
+    description="Our research programmes and collaborative investigations into human cognition, learning and intelligent systems."
   />
+
+  <div class="container">
+    {projects.map(item => (
+      <WorkOverview
+        id={item.id}
+        category={item.category}
+        title={item.title}
+        detail={item.detail}
+      />
+    ))}
+  </div>
 </BaseLayout>

@@ -1,5 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import FeaturedWork from '../components/FeaturedWork.astro';
+import LabIntroduction from '../components/LabIntroduction.astro';
+import CollaborationBanner from '../components/CollaborationBanner.astro';
+import { researchPillars } from '../data/research';
 ---
 
 <BaseLayout title="ATLAS Lab | Human Cognition, Learning & Intelligent Systems">
@@ -20,10 +24,23 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         decide and adapt — and develop technologies that help
         them do it better.
       </p>
+
+      <div class="hero-actions">
+        <a class="button primary" href="/research/">
+          Explore our research
+        </a>
+        <a class="button secondary" href="/innovation/">
+          Discover our innovations
+        </a>
+      </div>
     </div>
 
     <div class="hero-visual" aria-hidden="true">
-      <img src="/brand/atlas-mark.svg" alt="" />
+      <img
+        src="/brand/atlas-hero.png"
+        alt=""
+        fetchpriority="high"
+      />
     </div>
   </section>
 
@@ -43,11 +60,49 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <p>Build technologies that strengthen human capabilities.</p>
     </div>
   </section>
+
+  <section class="research-section">
+    <div class="container">
+      <div class="section-heading">
+        <h2>Our research</h2>
+        <p>
+          Three interconnected research pillars advancing the
+          science and technology of human adaptation.
+        </p>
+      </div>
+
+      <div class="research-grid">
+        {researchPillars.map(pillar => (
+          <article class="research-card">
+            <img
+              src={pillar.image}
+              alt={pillar.imageAlt}
+              loading="lazy"
+              width="1200"
+              height="900"
+            />
+
+            <div class="card-content">
+              <h3>{pillar.title}</h3>
+              <p>{pillar.description}</p>
+
+              <a href={`/research/#${pillar.id}`}>
+                Explore this area &rarr;
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+  <FeaturedWork />
+  <LabIntroduction />
+  <CollaborationBanner />
 </BaseLayout>
 
 <style>
   .hero {
-    padding-block: 100px;
+    padding-block: 90px;
     display: grid;
     grid-template-columns: 1.5fr 1fr;
     align-items: center;
@@ -55,7 +110,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   }
 
   .descriptor {
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 700;
     color: var(--color-text-muted);
     margin-bottom: 26px;
@@ -74,20 +129,56 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   .intro {
     max-width: 630px;
     color: var(--color-text-muted);
-    font-size: 18px;
+    font-size: 19px;
     margin-top: 30px;
   }
 
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
+  }
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    padding: 12px 20px;
+    border-radius: 3px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid var(--color-ink);
+    transition: background 160ms, color 160ms;
+  }
+
+  .primary {
+    background: var(--color-ink);
+    color: white;
+  }
+
+  .primary:hover {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+  }
+
+  .secondary:hover {
+    background: var(--color-ink);
+    color: white;
+  }
+
   .hero-visual {
-    background: var(--color-sage);
-    display: grid;
-    place-items: center;
     aspect-ratio: 1;
+    overflow: hidden;
     border-radius: 4px;
+    background: var(--color-sage);
   }
 
   .hero-visual img {
-    width: 65%;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
   }
 
   .philosophy {
@@ -99,12 +190,85 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   }
 
   .philosophy h2 {
-    font-size: 32px;
+    font-size: 30px;
     margin-bottom: 12px;
   }
 
   .philosophy p {
     color: var(--color-text-muted);
+  }
+
+  .research-section {
+    background: var(--color-white);
+    padding-block: 80px;
+  }
+
+  .section-heading {
+    margin-bottom: 36px;
+  }
+
+  .section-heading h2 {
+    font-size: clamp(36px, 4vw, 50px);
+    letter-spacing: -0.025em;
+  }
+
+  .section-heading p {
+    color: var(--color-text-muted);
+    font-size: 19px;
+    margin-top: 16px;
+    max-width: none;
+  }
+
+  .research-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+  }
+
+  .research-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--color-ivory);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .research-card img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
+  }
+
+  .card-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 26px;
+  }
+
+  .card-content h3 {
+    font-size: 29px;
+    line-height: 1.2;
+  }
+
+  .card-content p {
+    font-size: 19px;
+    color: var(--color-text-muted);
+    margin-block: 18px 24px;
+  }
+
+  .card-content a {
+    font-size: 14px;
+    font-weight: 750;
+    color: var(--color-accent);
+    text-decoration: none;
+    margin-top: auto;
+  }
+
+  .card-content a:hover {
+    text-decoration: underline;
   }
 
   @media (max-width: 850px) {
@@ -115,12 +279,23 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     }
 
     .hero-visual {
-      max-width: 400px;
+      max-width: 500px;
     }
 
-    .philosophy {
+    .philosophy,
+    .research-grid {
       grid-template-columns: 1fr;
       gap: 28px;
+    }
+
+    .research-section {
+      padding-block: 56px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .button {
+      transition: none;
     }
   }
 </style>

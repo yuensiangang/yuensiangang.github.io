@@ -1,11 +1,92 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageIntro from '../components/PageIntro.astro';
+import { principalInvestigator as person } from '../data/people';
 ---
 
 <BaseLayout title="People | ATLAS Lab">
   <PageIntro
     heading="People"
-    description="Meet the interdisciplinary team and collaborators behind ATLAS Lab."
+    description="Meet the researchers, students and collaborators behind ATLAS Lab."
   />
+
+  <section class="container principal-investigator">
+    <img
+      src={person.image}
+      alt={`Portrait of ${person.name}`}
+    />
+
+    <div>
+      <p class="role">{person.role}</p>
+
+      <h2>{person.name}</h2>
+
+      <p class="position">
+        {person.position}, {person.institution}
+      </p>
+
+      {person.biography.map(paragraph => (
+        <p class="biography">{paragraph}</p>
+      ))}
+
+      <a href="/publications/">Full publication list &rarr;</a>
+    </div>
+  </section>
 </BaseLayout>
+
+<style>
+  .principal-investigator {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.5fr);
+    align-items: start;
+    gap: 56px;
+    padding-block: 48px 72px;
+  }
+
+  img {
+    width: 100%;
+    max-width: 420px;
+    border-radius: 4px;
+  }
+
+  .role {
+    color: var(--color-accent);
+    margin-bottom: 12px;
+    font-size: 15px;
+    font-weight: 750;
+  }
+
+  h2 {
+    font-size: clamp(32px, 4vw, 48px);
+  }
+
+  .position {
+    font-size: 17px;
+    font-weight: 650;
+    margin-top: 10px;
+  }
+
+  .biography {
+    color: var(--color-text-muted);
+    font-size: 18px;
+    margin-top: 24px;
+  }
+
+  a {
+    display: inline-block;
+    margin-top: 24px;
+    color: var(--color-accent);
+    font-weight: 700;
+  }
+
+  @media (max-width: 850px) {
+    .principal-investigator {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    img {
+      max-width: 360px;
+    }
+  }
+</style>

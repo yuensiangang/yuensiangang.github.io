@@ -1,0 +1,156 @@
+---
+import { featuredWork } from '../data/featured';
+---
+
+<section class="featured-section">
+  <div class="container">
+
+    <div class="featured-heading">
+      <h2>From scientific discovery to real-world impact.</h2>
+
+      <p>
+        Translating our understanding of human cognition into
+        meaningful research, assessments and technologies.
+      </p>
+    </div>
+
+    <div class="featured-grid">
+      {featuredWork.map(item => (
+        <article class="featured-card">
+          <p class="category">{item.category}</p>
+
+          <h3>{item.title}</h3>
+
+          <p class="description">{item.description}</p>
+
+          <a href={item.href}>
+            {item.linkLabel} &rarr;
+          </a>
+        </article>
+      ))}
+    </div>
+
+    <div class="featured-actions">
+      <a href="/projects/">View all projects &rarr;</a>
+      <a href="/innovation/">Explore innovation &amp; tools &rarr;</a>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .featured-section {
+    background: var(--color-ink);
+    color: var(--color-ivory);
+    padding-block: 80px;
+  }
+
+  .featured-heading {
+    margin-bottom: 42px;
+  }
+
+  .featured-heading h2 {
+    font-size: clamp(36px, 4.5vw, 56px);
+    letter-spacing: -0.025em;
+    max-width: 1000px;
+  }
+
+  .featured-heading p {
+    margin-top: 20px;
+    color: #D4DEE6;
+    font-size: 18px;
+  }
+
+  .featured-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .featured-card {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    padding: 32px;
+    border: 1px solid #627487;
+    border-radius: 4px;
+    background: #FFFFFF05;
+    transition: background 180ms;
+  }
+
+  .featured-card:hover {
+    background: #FFFFFF0B;
+  }
+
+  .category {
+    color: #E3A88D;
+    font-size: 13px;
+    font-weight: 750;
+    margin-bottom: 16px;
+  }
+
+  .featured-card h3 {
+    color: var(--color-ivory);
+    font-size: clamp(27px, 2.6vw, 35px);
+    margin-bottom: 18px;
+  }
+
+  .description {
+    color: #D4DEE6;
+    font-size: 17px;
+    margin-bottom: 24px;
+  }
+
+  .featured-card a {
+    font-size: 15px;
+    font-weight: 750;
+    color: #E3A88D;
+    text-decoration: none;
+    margin-top: auto;
+  }
+
+  .featured-card a:hover {
+    text-decoration: underline;
+  }
+
+  .featured-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 24px;
+    margin-top: 32px;
+  }
+
+  .featured-actions a {
+    color: var(--color-ivory);
+    font-size: 15px;
+    text-decoration: none;
+    font-weight: 700;
+    padding: 12px 20px;
+    border: 1px solid #8193A5;
+    border-radius: 3px;
+  }
+
+  .featured-actions a:hover {
+    background: #FFFFFF10;
+  }
+
+  @media (max-width: 750px) {
+    .featured-section {
+      padding-block: 56px;
+    }
+
+    .featured-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .featured-card {
+      padding: 26px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .featured-card {
+      transition: none;
+    }
+  }
+</style>
