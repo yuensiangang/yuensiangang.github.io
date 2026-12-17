@@ -1,0 +1,87 @@
+---
+import { navigation } from '../data/navigation';
+---
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a href="/" class="brand" aria-label="ATLAS Lab home">
+        <img src="/brand/atlas-mark-light.svg" alt="" />
+        <span>
+          <span class="brand-name">ATLAS</span>
+          <span class="brand-subtitle">RESEARCH LAB</span>
+        </span>
+      </a>
+
+      <p>Human Cognition, Learning &amp; Intelligent Systems</p>
+      <p>Singapore Institute of Technology</p>
+    </div>
+
+    <nav aria-label="Footer navigation">
+      {navigation.map(item => (
+        <a href={item.href}>{item.label}</a>
+      ))}
+    </nav>
+
+    <div class="contact">
+      <h2>Get in touch</h2>
+      <a href="mailto:yuensiang.ang@singaporetech.edu.sg">
+        yuensiang.ang@singaporetech.edu.sg
+      </a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--color-ink);
+    color: var(--color-ivory);
+    padding-block: 56px;
+    margin-top: 60px;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr;
+    gap: 48px;
+  }
+
+  .footer-brand p {
+    font-size: 13px;
+    margin-top: 12px;
+    color: #D4DEE6;
+  }
+
+  nav {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    align-content: start;
+    gap: 10px 20px;
+  }
+
+  nav a,
+  .contact a {
+    font-size: 13px;
+    text-decoration: none;
+  }
+
+  .contact a {
+    overflow-wrap: anywhere;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  .contact h2 {
+    font-size: 23px;
+    margin-bottom: 12px;
+  }
+
+  @media (max-width: 850px) {
+    .footer-grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+  }
+</style>
