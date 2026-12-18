@@ -1,0 +1,59 @@
+name: ATLAS Lab Website
+
+on:
+  push:
+    branches:
+      - master
+      - atlas-v2
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: atlas-site-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Install, build and package Astro website
+        uses: withastro/action@v6
+        with:
+          path: site
+          node-version: 24
+
+      - name: Verify generated pages
+        run: |
+          test -f site/dist/index.html
+          test -f site/dist/research/index.html
+          test -f site/dist/projects/index.html
+          test -f site/dist/people/index.html
+          test -f site/dist/publications/index.html
+          test -f site/dist/innovation/index.html
+          test -f site/dist/learning/index.html
+          test -f site/dist/join-us/index.html
+          echo "All main pages generated successfully."
+
+  deploy:
+    if: github.ref == 'refs/heads/master'
+    needs: build
+    runs-on: ubuntu-latest
+
+    permissions:
+      pages: write
+      id-token: write
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
