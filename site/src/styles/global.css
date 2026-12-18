@@ -2,6 +2,7 @@
   --color-ink: #192F44;
   --color-accent: #AD593D;
   --color-ivory: #F8F6F0;
+  --color-canvas: #FFFFFF;
   --color-slate: #657D96;
   --color-sage: #D9E5E0;
   --color-white: #FFFFFF;
@@ -20,7 +21,7 @@
 
 body {
   margin: 0;
-  background: var(--color-ivory);
+  background: var(--color-canvas);
   color: var(--color-ink);
   font-family: var(--font-body);
   font-size: 17px;

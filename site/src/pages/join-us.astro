@@ -1,11 +1,225 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageIntro from '../components/PageIntro.astro';
+
+const email = 'yuensiang.ang@singaporetech.edu.sg';
+
+const enquiryLink = (subject: string) =>
+  `mailto:${email}?subject=${encodeURIComponent(subject)}`;
 ---
 
 <BaseLayout title="Join Us | ATLAS Lab">
   <PageIntro
     heading="Join Us"
-    description="We welcome curious researchers, students, educators, clinicians and technology partners who share our vision."
+    description="Be part of an interdisciplinary research environment dedicated to understanding and advancing human potential."
   />
+
+  <div class="container join-content">
+
+    <section class="join-intro">
+      <h2>Build the future with us.</h2>
+
+      <p>
+        ATLAS Lab brings together diverse perspectives across
+        cognitive neuroscience, psychology, learning science,
+        computational modelling and artificial intelligence.
+        We welcome curious, thoughtful individuals who are
+        motivated by meaningful scientific questions and
+        real-world impact.
+      </p>
+
+      <p>
+        We value intellectual curiosity, scientific rigour,
+        interdisciplinary collaboration and a willingness
+        to learn, experiment and challenge assumptions.
+      </p>
+    </section>
+
+    <div class="opportunity-grid">
+
+      <article class="opportunity">
+        <h2>Researchers</h2>
+
+        <p>
+          We welcome enquiries from prospective research fellows,
+          research assistants and research engineers interested
+          in contributing to our interdisciplinary projects.
+        </p>
+
+        <p>
+          Relevant backgrounds may include psychology,
+          neuroscience, education, computer science,
+          data science and engineering.
+        </p>
+
+        <a href={enquiryLink('Research opportunities at ATLAS Lab')}>
+          Enquire about research opportunities &rarr;
+        </a>
+      </article>
+
+      <article class="opportunity">
+        <h2>Students</h2>
+
+        <p>
+          We welcome students interested in developing research
+          experience through internships, research projects
+          and collaborative investigations.
+        </p>
+
+        <p>
+          If you are interested, tell us about your background,
+          research interests and what you hope to learn.
+        </p>
+
+        <a href={enquiryLink('Student research enquiry')}>
+          Enquire about student opportunities &rarr;
+        </a>
+      </article>
+
+      <article class="opportunity">
+        <h2>Collaborators &amp; Partners</h2>
+
+        <p>
+          We are interested in collaborations with researchers,
+          educators, clinicians, institutions and technology
+          partners across disciplines.
+        </p>
+
+        <p>
+          Particular areas of interest include learning science,
+          human–AI collaboration, behavioural assessment
+          and translational research.
+        </p>
+
+        <a href={enquiryLink('Research collaboration enquiry')}>
+          Discuss a collaboration &rarr;
+        </a>
+      </article>
+
+    </div>
+
+    <section class="contact-section">
+      <div>
+        <h2>Get in touch</h2>
+
+        <p>
+          Dr Yuen-Siang Ang<br />
+          Principal Investigator, ATLAS Lab<br />
+          Singapore Institute of Technology
+        </p>
+
+        <a href={`mailto:${email}`}>{email}</a>
+      </div>
+
+      <p class="contact-guidance">
+        For research or student enquiries, please include a
+        brief introduction, your research interests and a CV
+        where appropriate.
+      </p>
+    </section>
+
+  </div>
 </BaseLayout>
+
+<style>
+  .join-content {
+    padding-block: 48px 64px;
+  }
+
+  .join-intro {
+    max-width: 1000px;
+    margin-bottom: 44px;
+  }
+
+  .join-intro h2 {
+    font-size: clamp(32px, 3.5vw, 44px);
+    margin-bottom: 22px;
+  }
+
+  .join-intro p {
+    color: var(--color-text-muted);
+    font-size: 18px;
+    margin-bottom: 18px;
+  }
+
+  .opportunity-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .opportunity {
+    display: flex;
+    flex-direction: column;
+    background: var(--color-ivory);
+    padding: 28px;
+    border: 1px solid var(--color-border);
+    border-top: 3px solid var(--color-accent);
+    border-radius: 4px;
+  }
+
+  .opportunity h2 {
+    font-size: 30px;
+    margin-bottom: 20px;
+  }
+
+  .opportunity p {
+    color: var(--color-text-muted);
+    font-size: 17px;
+    margin-bottom: 20px;
+  }
+
+  .opportunity a {
+    display: block;
+    color: var(--color-accent);
+    font-size: 15px;
+    font-weight: 750;
+    margin-top: auto;
+    text-decoration: none;
+  }
+
+  .opportunity a:hover {
+    text-decoration: underline;
+  }
+
+  .contact-section {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 40px;
+    align-items: center;
+    background: var(--color-sage);
+    padding: 36px;
+    border-radius: 4px;
+    margin-top: 48px;
+  }
+
+  .contact-section h2 {
+    font-size: 32px;
+    margin-bottom: 18px;
+  }
+
+  .contact-section p {
+    font-size: 17px;
+    color: var(--color-text-muted);
+  }
+
+  .contact-section a {
+    display: inline-block;
+    color: var(--color-ink);
+    font-weight: 750;
+    margin-top: 16px;
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 850px) {
+    .opportunity-grid,
+    .contact-section {
+      grid-template-columns: 1fr;
+    }
+
+    .contact-section {
+      padding: 26px;
+      gap: 24px;
+    }
+  }
+</style>

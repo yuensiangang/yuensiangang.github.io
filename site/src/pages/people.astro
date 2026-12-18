@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageIntro from '../components/PageIntro.astro';
+import TeamDirectory from '../components/TeamDirectory.astro';
 import { principalInvestigator as person } from '../data/people';
 ---
 
@@ -29,9 +30,20 @@ import { principalInvestigator as person } from '../data/people';
         <p class="biography">{paragraph}</p>
       ))}
 
-      <a href="/publications/">Full publication list &rarr;</a>
+      <div class="profile-links">
+        <a href="/publications/">Full publication list &rarr;</a>
+
+        <a
+          href="https://scholar.google.com/citations?hl=en&user=jP_vtYMAAAAJ"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Google Scholar &#8599;
+        </a>
+      </div>
     </div>
   </section>
+  <TeamDirectory />
 </BaseLayout>
 
 <style>
@@ -70,6 +82,12 @@ import { principalInvestigator as person } from '../data/people';
     color: var(--color-text-muted);
     font-size: 18px;
     margin-top: 24px;
+  }
+
+  .profile-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 28px;
   }
 
   a {

@@ -1,0 +1,117 @@
+---
+import { teamMembers } from '../data/team';
+
+const members = teamMembers.filter(
+  member => !member.draft || import.meta.env.DEV
+);
+---
+
+{members.length > 0 && (
+  <section class="container team-section">
+
+    <h2>Research Team &amp; Students</h2>
+
+    <div class="team-grid">
+      {members.map(member => (
+        <article class="member-card">
+
+          {member.image ? (
+            <img
+              class="member-photo"
+              src={member.image}
+              alt={`Portrait of ${member.name ?? member.role}`}
+              loading="lazy"
+            />
+          ) : (
+            <div class="photo-placeholder">
+              <span>Photo forthcoming</span>
+            </div>
+          )}
+
+          <div class="member-content">
+            <h3>{member.name ?? member.role}</h3>
+
+            {member.name && (
+              <p class="role">{member.role}</p>
+            )}
+
+            <p class="biography">
+              {member.biography ?? 'Profile forthcoming.'}
+            </p>
+          </div>
+
+        </article>
+      ))}
+    </div>
+
+  </section>
+)}
+
+<style>
+  .team-section {
+    padding-block: 48px 64px;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .team-section h2 {
+    font-size: clamp(32px, 3.5vw, 44px);
+    margin-bottom: 32px;
+  }
+
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(min(100%, 260px), 1fr)
+    );
+    gap: 24px;
+  }
+
+  .member-card {
+    background: var(--color-ivory);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .member-photo,
+  .photo-placeholder {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    display: block;
+  }
+
+  .member-photo {
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .photo-placeholder {
+    display: grid;
+    place-items: center;
+    background: var(--color-sage);
+    color: var(--color-text-muted);
+    font-size: 15px;
+  }
+
+  .member-content {
+    padding: 24px;
+  }
+
+  .member-content h3 {
+    font-size: 26px;
+    margin-bottom: 12px;
+  }
+
+  .role {
+    color: var(--color-accent);
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+
+  .biography {
+    color: var(--color-text-muted);
+    font-size: 17px;
+  }
+</style>

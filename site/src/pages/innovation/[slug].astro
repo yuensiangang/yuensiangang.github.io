@@ -1,0 +1,238 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { instruments, type Instrument } from '../../data/tools';
+
+export function getStaticPaths() {
+  return instruments.map(instrument => ({
+    params: { slug: instrument.slug },
+    props: { instrument },
+  }));
+}
+
+const { instrument } = Astro.props as {
+  instrument: Instrument;
+};
+
+const requestHref = `mailto:yuensiang.ang@singaporetech.edu.sg?subject=${encodeURIComponent(instrument.requestSubject)}`;
+---
+
+<BaseLayout
+  title={`${instrument.title} | ATLAS Lab`}
+  description={instrument.summary}
+>
+  <section class="container instrument-heading">
+    <a href="/innovation/" class="back-link">
+      &larr; All instruments and tools
+    </a>
+
+    <p class="status">{instrument.status}</p>
+    <h1>{instrument.title}</h1>
+    <p class="summary">{instrument.summary}</p>
+  </section>
+
+  <div class="container instrument-body">
+
+    <article>
+
+      {instrument.image && (
+        <figure>
+          <img
+            src={instrument.image}
+            alt={instrument.imageAlt ?? instrument.title}
+          />
+        </figure>
+      )}
+
+      <section>
+        <h2>Overview</h2>
+        <p>{instrument.overview}</p>
+      </section>
+
+      <section>
+        <h2>Research applications</h2>
+        <ul>
+          {instrument.applications.map(application => (
+            <li>{application}</li>
+          ))}
+        </ul>
+      </section>
+
+      {instrument.resources.length > 0 && (
+        <section>
+          <h2>Publications and resources</h2>
+
+          <div class="resource-list">
+            {instrument.resources.map(resource => (
+              <a href={resource.url}>
+                {resource.label} &rarr;
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+
+    </article>
+
+    <aside>
+      <h2>Instrument information</h2>
+
+      <p class="label">Format or platform</p>
+      <p>{instrument.platform}</p>
+
+      <p class="label">Development status</p>
+      <p>{instrument.status}</p>
+
+      <p class="enquiry">
+        Contact us for research access, collaboration or
+        further information.
+      </p>
+
+      <a class="request-button" href={requestHref}>
+        Contact the lab &rarr;
+      </a>
+    </aside>
+
+  </div>
+</BaseLayout>
+
+<style>
+  .instrument-heading {
+    padding-block: 48px;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .back-link {
+    display: inline-block;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--color-text-muted);
+    margin-bottom: 32px;
+    text-decoration: none;
+  }
+
+  .status {
+    color: var(--color-accent);
+    font-size: 15px;
+    font-weight: 750;
+    margin-bottom: 12px;
+  }
+
+  h1 {
+    font-size: clamp(40px, 4.5vw, 60px);
+    letter-spacing: -0.03em;
+  }
+
+  .summary {
+    color: var(--color-text-muted);
+    font-size: 20px;
+    margin-top: 22px;
+  }
+
+  .instrument-body {
+    display: grid;
+    grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 64px;
+    padding-block: 48px 72px;
+  }
+
+  article section {
+    margin-bottom: 42px;
+  }
+
+  article h2 {
+    font-size: 32px;
+    margin-bottom: 18px;
+  }
+
+  article p,
+  article li {
+    font-size: 18px;
+    line-height: 1.85;
+    color: var(--color-text-muted);
+  }
+
+  article li {
+    margin-bottom: 10px;
+  }
+
+  figure {
+    margin: 0 0 36px;
+    padding: 24px;
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+  }
+
+  figure img {
+    display: block;
+    max-width: 100%;
+    max-height: 450px;
+    width: auto;
+    margin-inline: auto;
+    object-fit: contain;
+  }
+
+  .resource-list {
+    display: grid;
+    gap: 12px;
+  }
+
+  .resource-list a {
+    color: var(--color-accent);
+    font-size: 17px;
+    font-weight: 700;
+    text-underline-offset: 4px;
+  }
+
+  aside {
+    background: var(--color-sage);
+    padding: 28px;
+    border-radius: 4px;
+  }
+
+  aside h2 {
+    font-size: 26px;
+    margin-bottom: 24px;
+  }
+
+  aside p {
+    font-size: 16px;
+  }
+
+  .label {
+    font-size: 13px;
+    font-weight: 750;
+    color: var(--color-text-muted);
+    margin-top: 18px;
+    margin-bottom: 5px;
+  }
+
+  .enquiry {
+    margin-top: 24px;
+    color: var(--color-text-muted);
+  }
+
+  .request-button {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 18px;
+    border-radius: 3px;
+    background: var(--color-ink);
+    color: var(--color-white);
+    font-size: 15px;
+    font-weight: 750;
+    text-decoration: none;
+  }
+
+  .request-button:hover {
+    background: var(--color-accent);
+  }
+
+  @media (max-width: 850px) {
+    .instrument-body {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+  }
+</style>

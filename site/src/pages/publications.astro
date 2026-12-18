@@ -6,6 +6,15 @@ import { Content as PublicationList } from '../data/publications.md';
 <BaseLayout title="Publications | ATLAS Lab">
   <section class="container publications-heading">
     <h1>Publications</h1>
+
+    <a
+      class="scholar-link"
+      href="https://scholar.google.com/citations?hl=en&user=jP_vtYMAAAAJ"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      View profile on Google Scholar &#8599;
+    </a>
   </section>
 
   <div class="container publication-list">
@@ -14,6 +23,15 @@ import { Content as PublicationList } from '../data/publications.md';
 </BaseLayout>
 
 <style>
+  .scholar-link {
+    display: inline-block;
+    margin-top: 18px;
+    color: var(--color-accent);
+    font-size: 16px;
+    font-weight: 700;
+    text-underline-offset: 4px;
+  }
+
   .publications-heading {
     padding-block: 80px 36px;
     border-bottom: 1px solid var(--color-border);

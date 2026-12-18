@@ -35,7 +35,7 @@ export const featuredWork = [
     title: 'Apathy Motivation Index',
     description: 'A validated multidimensional instrument for understanding apathy and motivation across health and disease.',
     detail: 'The Apathy Motivation Index assesses motivation across behavioural activation, social motivation and emotional sensitivity. It has been used in research across healthy, neurological and psychiatric populations.',
-    href: '/innovation/#ami',
+    href: '/innovation/ami/',
     linkLabel: 'View instrument',
     type: 'instrument',
   },

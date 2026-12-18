@@ -1,12 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageIntro from '../components/PageIntro.astro';
-import WorkOverview from '../components/WorkOverview.astro';
-import { featuredWork } from '../data/featured';
-
-const instruments = featuredWork.filter(
-  item => item.type === 'instrument'
-);
+import { instruments, emergingTools } from '../data/tools';
 ---
 
 <BaseLayout title="Innovation & Tools | ATLAS Lab">
@@ -15,14 +10,178 @@ const instruments = featuredWork.filter(
     description="Research instruments, digital technologies and intelligent systems that translate scientific knowledge into real-world applications."
   />
 
-  <div class="container">
-    {instruments.map(item => (
-      <WorkOverview
-        id={item.id}
-        category={item.category}
-        title={item.title}
-        detail={item.detail}
-      />
-    ))}
+  <div class="container innovation-directory">
+
+    <section class="tool-section">
+      <h2>Research instruments</h2>
+
+      <div class="tool-grid">
+        {instruments.map(tool => (
+          <article class="tool-card" id={tool.slug}>
+            <p class="status">{tool.status}</p>
+            <h3>{tool.title}</h3>
+            <p class="platform">{tool.platform}</p>
+            <p class="summary">{tool.summary}</p>
+
+            <a href={`/innovation/${tool.slug}/`}>
+              Explore instrument &rarr;
+            </a>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="tool-section">
+      <h2>Emerging intelligent systems</h2>
+
+      <div class="tool-grid emerging-grid">
+        {emergingTools.map(tool => (
+          <article class="tool-card emerging-card">
+            <p class="status">{tool.status}</p>
+            <h3>{tool.title}</h3>
+            <p class="summary">{tool.summary}</p>
+
+            <a href={tool.href}>Explore project &rarr;</a>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    
+
   </div>
 </BaseLayout>
+
+<style>
+  .innovation-directory {
+    padding-bottom: 60px;
+  }
+
+  .tool-section {
+    padding-block: 48px;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .tool-section h2 {
+    font-size: clamp(30px, 3vw, 38px);
+    margin-bottom: 28px;
+  }
+
+  .tool-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .tool-card {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    padding: 30px;
+    background: var(--color-ivory);
+    border: 1px solid var(--color-border);
+    border-top: 3px solid var(--color-accent);
+    border-radius: 4px;
+    scroll-margin-top: 24px;
+  }
+
+  .status {
+    color: var(--color-accent);
+    font-size: 14px;
+    font-weight: 750;
+    margin-bottom: 14px;
+  }
+
+  .tool-card h3 {
+    font-size: 29px;
+    margin-bottom: 12px;
+  }
+
+  .platform {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--color-text-muted);
+    margin-bottom: 16px;
+  }
+
+  .summary {
+    color: var(--color-text-muted);
+    font-size: 17px;
+    margin-bottom: 24px;
+  }
+
+  .tool-card a,
+  .code-item a {
+    color: var(--color-accent);
+    font-size: 15px;
+    font-weight: 750;
+    text-decoration: none;
+  }
+
+  .tool-card a {
+    margin-top: auto;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  .emerging-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .emerging-card {
+    background: var(--color-sage);
+    border-top-color: var(--color-ink);
+  }
+
+  .section-description {
+    color: var(--color-text-muted);
+    font-size: 18px;
+    margin-bottom: 24px;
+  }
+
+  .code-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    padding-block: 22px;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .code-item h3 {
+    font-family: var(--font-body);
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .code-item p {
+    color: var(--color-text-muted);
+    font-size: 16px;
+  }
+
+  .code-item a {
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 850px) {
+    .emerging-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 650px) {
+    .tool-grid,
+    .emerging-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .code-item {
+      flex-direction: column;
+      align-items: start;
+      gap: 12px;
+    }
+  }
+</style>
