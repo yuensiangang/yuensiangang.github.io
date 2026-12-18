@@ -1,26 +1,108 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageIntro from '../components/PageIntro.astro';
-import WorkOverview from '../components/WorkOverview.astro';
-import { featuredWork } from '../data/featured';
+import { projects } from '../data/projects';
+import { researchPillars } from '../data/research';
 
-const projects = featuredWork.filter(item => item.type === 'project');
+const groups = researchPillars.map(pillar => ({
+  ...pillar,
+  projects: projects.filter(project => project.pillarId === pillar.id),
+}));
 ---
 
 <BaseLayout title="Projects | ATLAS Lab">
   <PageIntro
     heading="Projects"
-    description="Our research programmes and collaborative investigations into human cognition, learning and intelligent systems."
+    description="Our research programmes, collaborative investigations and emerging technologies across human cognition, learning and intelligent systems."
   />
 
-  <div class="container">
-    {projects.map(item => (
-      <WorkOverview
-        id={item.id}
-        category={item.category}
-        title={item.title}
-        detail={item.detail}
-      />
+  <div class="container project-directory">
+    {groups.map(group => (
+      <section class="project-group" id={group.id}>
+
+        <h2>{group.title}</h2>
+
+        <div class="project-grid">
+          {group.projects.map(project => (
+            <article class="project-card" id={project.slug}>
+              <p class="status">{project.status}</p>
+
+              <h3>{project.title}</h3>
+
+              <p class="summary">{project.summary}</p>
+
+              <a href={`/projects/${project.slug}/`}>
+                View project &rarr;
+              </a>
+            </article>
+          ))}
+        </div>
+
+      </section>
     ))}
   </div>
 </BaseLayout>
+
+<style>
+  .project-directory {
+    padding-bottom: 60px;
+  }
+
+  .project-group {
+    padding-block: 48px;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .project-group h2 {
+    font-size: clamp(28px, 3vw, 36px);
+    margin-bottom: 28px;
+  }
+
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: 24px;
+  }
+
+  .project-card {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-top: 3px solid var(--color-accent);
+    border-radius: 3px;
+    padding: 28px;
+    scroll-margin-top: 24px;
+  }
+
+  .status {
+    font-size: 13px;
+    color: var(--color-accent);
+    font-weight: 750;
+    margin-bottom: 14px;
+  }
+
+  .project-card h3 {
+    font-size: 28px;
+    margin-bottom: 16px;
+  }
+
+  .summary {
+    font-size: 17px;
+    color: var(--color-text-muted);
+    margin-bottom: 24px;
+  }
+
+  .project-card a {
+    color: var(--color-accent);
+    font-size: 15px;
+    font-weight: 750;
+    text-decoration: none;
+    margin-top: auto;
+  }
+
+  .project-card a:hover {
+    text-decoration: underline;
+  }
+</style>

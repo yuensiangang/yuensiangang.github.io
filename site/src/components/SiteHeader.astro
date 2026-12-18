@@ -7,7 +7,7 @@ const normalize = (path: string) =>
 const current = normalize(Astro.url.pathname);
 
 const isActive = (href: string) =>
-  current === normalize(href);
+  current === normalize(href) || current.startsWith(normalize(href) + '/');
 ---
 
 <header class="site-header">
@@ -24,7 +24,7 @@ const isActive = (href: string) =>
       {navigation.map(item => (
         <a
           href={item.href}
-          aria-current={isActive(item.href) ? 'page' : undefined}
+          aria-current={current === normalize(item.href) ? 'page' : isActive(item.href) ? 'location' : undefined}
           class:list={[
             { 'join-link': item.href === '/join-us/' }
           ]}
@@ -40,7 +40,7 @@ const isActive = (href: string) =>
         {navigation.map(item => (
           <a
             href={item.href}
-            aria-current={isActive(item.href) ? 'page' : undefined}
+            aria-current={current === normalize(item.href) ? 'page' : isActive(item.href) ? 'location' : undefined}
           >
             {item.label}
           </a>
@@ -70,7 +70,7 @@ const isActive = (href: string) =>
   }
 
   nav a:hover,
-  nav a[aria-current="page"] {
+  nav a[aria-current] {
     color: var(--color-accent);
   }
 
